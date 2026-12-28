@@ -1,0 +1,1514 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UnionTrust Bank | Global Online Banking</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js for Live Forex Chart -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        skybrand: '#0ea5e9',
+                        skybrandlight: '#38bdf8',
+                        obsidian: '#0f172a',
+                        slatebg: '#f1f5f9',
+                        slateborder: '#e2e8f0'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #ffffff; color: #0f172a; scroll-behavior: smooth; }
+        .glass-nav { background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px); }
+        .fade-in { animation: fadeIn 0.35s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .toast-slide { animation: slideInRight 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        @keyframes slideInRight { from { transform: translateX(120%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="antialiased selection:bg-sky-200 selection:text-slate-900">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-5 right-5 z-[100] flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Custom Modal Container (Replaces alert/confirm) -->
+    <div id="custom-modal-overlay" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-[90] hidden items-center justify-center p-4">
+        <div id="custom-modal-content" class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 border border-slate-100 fade-in">
+            <!-- Dynamically populated -->
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 1. PUBLIC HOMEPAGE VIEW                                               -->
+    <!-- ===================================================================== -->
+    <div id="view-home" class="min-h-screen flex flex-col">
+        <!-- Navigation Bar -->
+        <header class="glass-nav sticky top-0 z-50 border-b border-slate-200/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="w-10 h-10 rounded-xl bg-slate-950 flex items-center justify-center text-sky-400 shadow-lg shadow-slate-900/20">
+                        <i class="fa-solid fa-building-columns text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-extrabold tracking-tight text-slate-950">Union<span class="text-sky-500">Trust</span></span>
+                        <span class="block text-[10px] font-semibold tracking-widest text-slate-500 uppercase -mt-1">Global Bank</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+                    <a href="#hero" class="hover:text-sky-500 transition">Home</a>
+                    <a href="#services" class="hover:text-sky-500 transition">Services</a>
+                    <a href="#forex" class="hover:text-sky-500 transition">Live Forex</a>
+                    <a href="#contact" class="hover:text-sky-500 transition">Contact Us</a>
+                </nav>
+
+                <!-- Action Buttons -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openAuthView('login')" class="bg-slate-950 hover:bg-slate-800 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition shadow-md hover:shadow-lg flex items-center gap-2">
+                        <i class="fa-solid fa-lock text-sky-400 text-xs"></i>
+                        <span>Login / Register</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section id="hero" class="relative overflow-hidden bg-slate-950 text-white py-20 lg:py-28">
+            <!-- Subtle decorative grid & glow -->
+            <div class="absolute inset-0 bg-[radial-gradient(#0ea5e9_1px,transparent_1px)] [background-size:28px_28px] opacity-[0.12]"></div>
+            <div class="absolute -top-24 -right-24 w-96 h-96 bg-sky-500/20 rounded-full blur-3xl"></div>
+            <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-sky-400/10 rounded-full blur-3xl"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-sky-300 text-xs font-semibold tracking-wide uppercase">
+                        <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+                        London • Regulated Global Banking
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight">
+                        Modern Banking Without <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-sky-200">Borders.</span>
+                    </h1>
+                    <p class="text-slate-300 text-lg leading-relaxed max-w-xl">
+                        Experience seamless international transfers, real-time Forex & stock investments, and institutional-grade security with UnionTrust Bank.
+                    </p>
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <button onclick="openAuthView('register')" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold px-7 py-3.5 rounded-xl transition shadow-lg shadow-sky-500/25 flex items-center gap-2">
+                            Open an Account <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        <a href="#forex" class="bg-white/10 hover:bg-white/20 text-white font-semibold px-7 py-3.5 rounded-xl border border-white/15 transition">
+                            View Live Markets
+                        </a>
+                    </div>
+                    <div class="pt-6 grid grid-cols-3 gap-4 border-t border-white/10 max-w-md">
+                        <div>
+                            <div class="text-2xl font-bold text-white">140+</div>
+                            <div class="text-xs text-slate-400">Countries Supported</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold text-sky-400">0.0%</div>
+                            <div class="text-xs text-slate-400">FX Markup Promo</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold text-white">24/7</div>
+                            <div class="text-xs text-slate-400">London Support</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Card Preview -->
+                <div class="hidden lg:flex justify-end">
+                    <div class="w-full max-w-md bg-gradient-to-br from-slate-900 to-slate-800 border border-white/15 rounded-3xl p-8 shadow-2xl relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-40 h-40 bg-sky-500/20 rounded-full blur-2xl -mr-10 -mt-10"></div>
+                        <div class="flex justify-between items-center mb-10">
+                            <span class="text-sm font-semibold text-sky-400 tracking-wider uppercase">UnionTrust Platinum</span>
+                            <i class="fa-solid fa-wifi rotate-90 text-slate-400"></i>
+                        </div>
+                        <div class="mb-8">
+                            <div class="text-xs text-slate-400 uppercase tracking-widest mb-1">Global Multi-Currency Balance</div>
+                            <div class="text-4xl font-extrabold text-white tracking-tight">$124,850.00</div>
+                        </div>
+                        <div class="flex justify-between items-end pt-4 border-t border-white/10">
+                            <div>
+                                <div class="text-[10px] text-slate-400 uppercase">SWIFT / BIC</div>
+                                <div class="font-mono text-sm text-white">UTBKGB2LXXX</div>
+                            </div>
+                            <div class="flex -space-x-2">
+                                <div class="w-8 h-8 rounded-full bg-sky-500/80"></div>
+                                <div class="w-8 h-8 rounded-full bg-white/80"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="py-20 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <span class="text-sky-600 font-semibold text-sm uppercase tracking-wider">Financial Excellence</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-950 mt-2">Tailored Banking Services</h2>
+                    <p class="text-slate-600 mt-3">Everything you need to manage, grow, and move your wealth globally with confidence.</p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white p-7 rounded-2xl border border-slate-200 hover:border-sky-400 hover:shadow-xl transition group">
+                        <div class="w-12 h-12 rounded-xl bg-sky-50 text-sky-500 flex items-center justify-center text-xl mb-5 group-hover:bg-sky-500 group-hover:text-white transition">
+                            <i class="fa-solid fa-globe"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-950 mb-2">International Transfers</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Send funds to over 140 countries via SWIFT and IBAN with transparent fees and fast settlement.</p>
+                    </div>
+                    <div class="bg-white p-7 rounded-2xl border border-slate-200 hover:border-sky-400 hover:shadow-xl transition group">
+                        <div class="w-12 h-12 rounded-xl bg-sky-50 text-sky-500 flex items-center justify-center text-xl mb-5 group-hover:bg-sky-500 group-hover:text-white transition">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-950 mb-2">Wealth & Forex</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Trade major Forex currency pairs and top global equities directly from your UnionTrust balance.</p>
+                    </div>
+                    <div class="bg-white p-7 rounded-2xl border border-slate-200 hover:border-sky-400 hover:shadow-xl transition group">
+                        <div class="w-12 h-12 rounded-xl bg-sky-50 text-sky-500 flex items-center justify-center text-xl mb-5 group-hover:bg-sky-500 group-hover:text-white transition">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-950 mb-2">Personal & Business</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Flexible checking, high-yield savings, and corporate accounts designed to scale with your goals.</p>
+                    </div>
+                    <div class="bg-white p-7 rounded-2xl border border-slate-200 hover:border-sky-400 hover:shadow-xl transition group">
+                        <div class="w-12 h-12 rounded-xl bg-sky-50 text-sky-500 flex items-center justify-center text-xl mb-5 group-hover:bg-sky-500 group-hover:text-white transition">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-950 mb-2">Bank-Grade Security</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">256-bit encryption, email verification codes, and strict KYC compliance protect every transaction.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Forex Currency Chart Section -->
+        <section id="forex" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                    <div>
+                        <span class="inline-flex items-center gap-2 text-sky-600 font-semibold text-sm uppercase tracking-wider">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span> Live Market Feed
+                        </span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-950 mt-1">Live Forex Currency Chart</h2>
+                    </div>
+                    <div class="flex flex-wrap gap-2" id="forex-pair-buttons">
+                        <button onclick="selectForexPair('EUR/USD')" class="fx-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-950 text-white transition" data-pair="EUR/USD">EUR/USD</button>
+                        <button onclick="selectForexPair('GBP/USD')" class="fx-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition" data-pair="GBP/USD">GBP/USD</button>
+                        <button onclick="selectForexPair('USD/JPY')" class="fx-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition" data-pair="USD/JPY">USD/JPY</button>
+                        <button onclick="selectForexPair('GBP/EUR')" class="fx-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition" data-pair="GBP/EUR">GBP/EUR</button>
+                    </div>
+                </div>
+
+                <div class="bg-slate-950 rounded-3xl p-6 sm:p-8 text-white shadow-2xl border border-slate-800">
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-6 border-b border-slate-800">
+                        <div>
+                            <div class="text-slate-400 text-xs font-semibold uppercase tracking-wider">Selected Pair</div>
+                            <div class="text-2xl sm:text-3xl font-extrabold flex items-center gap-3 mt-1">
+                                <span id="fx-display-pair">EUR/USD</span>
+                                <span id="fx-display-rate" class="text-sky-400 font-mono">1.0845</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-6">
+                            <div>
+                                <div class="text-xs text-slate-400">24h Change</div>
+                                <div id="fx-display-change" class="text-sm font-bold text-emerald-400">+0.18%</div>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-400">Status</div>
+                                <div class="text-sm font-bold text-sky-400">Real-time Ticks</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="h-72 sm:h-80 w-full relative">
+                        <canvas id="liveForexChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Ticker Strip -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-6" id="forex-ticker-cards">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Us Section -->
+        <section id="contact" class="py-20 bg-slate-50 border-t border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-2 gap-12">
+                    <div class="space-y-6">
+                        <span class="text-sky-600 font-semibold text-sm uppercase tracking-wider">Get In Touch</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-950">Contact UnionTrust Bank</h2>
+                        <p class="text-slate-600 max-w-md">Our London headquarters and global support team are here to assist you with accounts, transfers, and investment inquiries.</p>
+                        
+                        <div class="space-y-4 pt-4">
+                            <div class="flex items-center gap-4 bg-white p-4 rounded-2xl border border-slate-200">
+                                <div class="w-11 h-11 rounded-xl bg-sky-50 text-sky-500 flex items-center justify-center text-lg">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-semibold text-slate-400 uppercase">Headquarters</div>
+                                    <div class="font-bold text-slate-950">London, UK</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4 bg-white p-4 rounded-2xl border border-slate-200">
+                                <div class="w-11 h-11 rounded-xl bg-sky-50 text-sky-500 flex items-center justify-center text-lg">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-semibold text-slate-400 uppercase">Email Support</div>
+                                    <div class="font-bold text-slate-950">support@uniontrust.com</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4 bg-white p-4 rounded-2xl border border-slate-200">
+                                <div class="w-11 h-11 rounded-xl bg-sky-50 text-sky-500 flex items-center justify-center text-lg">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-semibold text-slate-400 uppercase">Cellphone</div>
+                                    <div class="font-bold text-slate-950">+1 234555695</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-lg">
+                        <h3 class="text-xl font-bold text-slate-950 mb-5">Send us a Message</h3>
+                        <form id="contact-form" class="space-y-4">
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Full Name</label>
+                                    <input type="text" required placeholder="John Doe" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-sky-500 text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Email Address</label>
+                                    <input type="email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-sky-500 text-sm">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Subject</label>
+                                <input type="text" required placeholder="Account Inquiry" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-sky-500 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Message</label>
+                                <textarea rows="4" required placeholder="How can we help you today?" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-sky-500 text-sm"></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-slate-950 hover:bg-slate-800 text-white font-semibold py-3.5 rounded-xl transition">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-slate-950 text-slate-400 py-10 mt-auto border-t border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm">
+                <div class="flex items-center gap-2 text-white font-bold">
+                    <i class="fa-solid fa-building-columns text-sky-400"></i> UnionTrust Bank
+                </div>
+                <div>London, UK • support@uniontrust.com • +1 234555695</div>
+                <div>&copy; 2026 UnionTrust Bank. All rights reserved.</div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 2. AUTHENTICATION PANEL VIEW                                          -->
+    <!-- ===================================================================== -->
+    <div id="view-auth" class="hidden min-h-screen bg-slate-50 flex flex-col justify-center items-center p-4">
+        <div class="w-full max-w-md fade-in">
+            <!-- Back to Home -->
+            <button onclick="switchView('home')" class="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-slate-950 transition">
+                <i class="fa-solid fa-arrow-left"></i> Back to Homepage
+            </button>
+
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+                <!-- Header -->
+                <div class="bg-slate-950 p-6 text-center">
+                    <div class="w-12 h-12 rounded-2xl bg-sky-500/20 text-sky-400 flex items-center justify-center text-xl mx-auto mb-3 border border-sky-400/30">
+                        <i class="fa-solid fa-building-columns"></i>
+                    </div>
+                    <h2 class="text-2xl font-extrabold text-white">Union<span class="text-sky-400">Trust</span> Portal</h2>
+                    <p class="text-slate-400 text-xs mt-1" id="auth-subtitle">Secure Online Banking Access</p>
+                </div>
+
+                <!-- Tabs (Hidden in Verify or Admin mode) -->
+                <div id="auth-tabs" class="grid grid-cols-2 border-b border-slate-200 text-sm font-semibold">
+                    <button id="tab-login" onclick="setAuthMode('login')" class="py-3.5 text-sky-600 border-b-2 border-sky-500 bg-sky-50/40 transition">Login</button>
+                    <button id="tab-register" onclick="setAuthMode('register')" class="py-3.5 text-slate-500 hover:text-slate-800 transition">Sign Up</button>
+                </div>
+
+                <div class="p-6 sm:p-8">
+                    <!-- LOGIN FORM -->
+                    <form id="form-login" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Email Address</label>
+                            <input type="email" id="login-email" required placeholder="alex@uniontrust.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-sky-500 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Password</label>
+                            <input type="password" id="login-password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-sky-500 text-sm">
+                        </div>
+                        <button type="submit" class="w-full bg-slate-950 hover:bg-slate-800 text-white font-bold py-3.5 rounded-xl transition shadow-md">
+                            Sign In to Dashboard
+                        </button>
+                        <div class="text-[11px] text-slate-500 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                            <strong>Demo User:</strong> alex@uniontrust.com / <strong>Pass:</strong> user123
+                        </div>
+                    </form>
+
+                    <!-- REGISTER FORM -->
+                    <form id="form-register" class="space-y-4 hidden">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Full Name</label>
+                            <input type="text" id="reg-name" required placeholder="Jane Smith" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-sky-500 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Email Address</label>
+                            <input type="email" id="reg-email" required placeholder="jane@example.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-sky-500 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Phone Number</label>
+                            <input type="tel" id="reg-phone" required placeholder="+44 7700 900077" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-sky-500 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Create Password</label>
+                            <input type="password" id="reg-password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-sky-500 text-sm">
+                        </div>
+                        <button type="submit" class="w-full bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold py-3.5 rounded-xl transition shadow-md">
+                            Create Account & Send Code
+                        </button>
+                    </form>
+
+                    <!-- EMAIL VERIFICATION FORM -->
+                    <form id="form-verify" class="space-y-4 hidden">
+                        <div class="text-center mb-2">
+                            <div class="w-12 h-12 rounded-full bg-sky-100 text-sky-600 flex items-center justify-center mx-auto mb-3 text-xl">
+                                <i class="fa-solid fa-envelope-circle-check"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-950">Verify Your Email</h3>
+                            <p class="text-xs text-slate-500 mt-1">We sent a 6-digit confirmation code to <strong id="verify-email-display"></strong></p>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1 text-center">Enter 6-Digit Code</label>
+                            <input type="text" id="verify-code-input" maxlength="6" required placeholder="123456" class="w-full px-4 py-3.5 text-center text-2xl font-mono tracking-[0.5em] rounded-xl border border-slate-300 focus:outline-none focus:border-sky-500">
+                        </div>
+                        <button type="submit" class="w-full bg-slate-950 hover:bg-slate-800 text-white font-bold py-3.5 rounded-xl transition">
+                            Verify & Activate Account
+                        </button>
+                        <button type="button" onclick="setAuthMode('register')" class="w-full text-xs text-slate-500 hover:text-slate-800 py-1">Cancel</button>
+                    </form>
+
+                    <!-- ADMIN LOGIN FORM ("Authorised Access") -->
+                    <form id="form-admin-login" class="space-y-4 hidden">
+                        <div class="bg-slate-950 text-sky-400 px-4 py-3 rounded-xl flex items-center gap-3 text-xs font-semibold">
+                            <i class="fa-solid fa-shield-halved text-lg"></i>
+                            <span>Authorised Access — Administrative Backend</span>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Admin ID / Email</label>
+                            <input type="email" id="admin-email" required value="admin@uniontrust.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-sky-500 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Passkey</label>
+                            <input type="password" id="admin-password" required value="admin123" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-sky-500 text-sm">
+                        </div>
+                        <button type="submit" class="w-full bg-slate-950 hover:bg-slate-800 text-sky-400 font-bold py-3.5 rounded-xl transition shadow-md">
+                            Enter Control Panel
+                        </button>
+                        <div class="text-[11px] text-slate-500 text-center">
+                            Demo: admin@uniontrust.com / admin123
+                        </div>
+                        <button type="button" onclick="setAuthMode('login')" class="w-full text-xs text-slate-500 hover:text-slate-800 pt-1">
+                            &larr; Return to User Login
+                        </button>
+                    </form>
+
+                    <!-- Explicit "Authorised Access" Trigger -->
+                    <div id="authorised-access-footer" class="mt-6 pt-5 border-t border-slate-100 text-center">
+                        <button onclick="setAuthMode('admin')" class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-sky-600 transition tracking-wide uppercase">
+                            <i class="fa-solid fa-key text-[10px]"></i> Authorised Access
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 3. USER DASHBOARD VIEW                                                -->
+    <!-- ===================================================================== -->
+    <div id="view-dashboard" class="hidden min-h-screen bg-slate-50 flex">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-slate-950 text-white hidden lg:flex flex-col shrink-0 sticky top-0 h-screen">
+            <div class="p-6 border-b border-slate-800 flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center">
+                    <i class="fa-solid fa-building-columns"></i>
+                </div>
+                <span class="text-lg font-extrabold">Union<span class="text-sky-400">Trust</span></span>
+            </div>
+            <nav class="p-4 space-y-1.5 flex-1 text-sm font-medium">
+                <button onclick="setDashTab('overview')" class="dash-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-sky-500 text-slate-950 font-bold" data-tab="overview">
+                    <i class="fa-solid fa-house w-5"></i> Account Overview
+                </button>
+                <button onclick="setDashTab('transfer')" class="dash-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-900 hover:text-white transition" data-tab="transfer">
+                    <i class="fa-solid fa-paper-plane w-5"></i> International Transfer
+                </button>
+                <button onclick="setDashTab('withdraw')" class="dash-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-900 hover:text-white transition" data-tab="withdraw">
+                    <i class="fa-solid fa-money-bill-transfer w-5"></i> Withdrawal
+                </button>
+                <button onclick="setDashTab('invest')" class="dash-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-900 hover:text-white transition" data-tab="invest">
+                    <i class="fa-solid fa-chart-pie w-5"></i> Stocks & Forex
+                </button>
+                <button onclick="setDashTab('profile')" class="dash-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-900 hover:text-white transition" data-tab="profile">
+                    <i class="fa-solid fa-user-gear w-5"></i> Profile Settings
+                </button>
+            </nav>
+            <div class="p-4 border-t border-slate-800">
+                <button onclick="logout()" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-rose-400 hover:bg-rose-500/10 text-sm font-semibold transition">
+                    <i class="fa-solid fa-right-from-bracket w-5"></i> Sign Out
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Area -->
+        <div class="flex-1 flex flex-col min-w-0">
+            <!-- Topbar -->
+            <header class="bg-white border-b border-slate-200 px-4 sm:px-8 h-16 flex items-center justify-between sticky top-0 z-30">
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleMobileDashMenu()" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                    <h1 class="font-bold text-slate-950 text-lg" id="dash-page-title">Account Overview</h1>
+                </div>
+                <div class="flex items-center gap-4">
+                    <span id="dash-header-kyc" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full"></span>
+                    <div class="flex items-center gap-2.5 cursor-pointer" onclick="setDashTab('profile')">
+                        <img id="dash-header-avatar" src="" alt="Avatar" class="w-9 h-9 rounded-full object-cover border border-slate-200 bg-slate-100">
+                        <div class="hidden sm:block text-right">
+                            <div id="dash-header-name" class="text-xs font-bold text-slate-950"></div>
+                            <div id="dash-header-acc" class="text-[10px] font-mono text-slate-500"></div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Mobile Nav Drawer -->
+            <div id="mobile-dash-nav" class="hidden lg:hidden bg-slate-950 text-white p-4 space-y-1">
+                <button onclick="setDashTab('overview'); toggleMobileDashMenu()" class="w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-800">Account Overview</button>
+                <button onclick="setDashTab('transfer'); toggleMobileDashMenu()" class="w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-800">International Transfer</button>
+                <button onclick="setDashTab('withdraw'); toggleMobileDashMenu()" class="w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-800">Withdrawal</button>
+                <button onclick="setDashTab('invest'); toggleMobileDashMenu()" class="w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-800">Stocks & Forex</button>
+                <button onclick="setDashTab('profile'); toggleMobileDashMenu()" class="w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-800">Profile Settings</button>
+                <button onclick="logout()" class="w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold text-rose-400 hover:bg-slate-800">Sign Out</button>
+            </div>
+
+            <!-- Content Body -->
+            <main class="p-4 sm:p-8 max-w-6xl w-full mx-auto space-y-6">
+                <!-- Suspended Warning Banner -->
+                <div id="dash-suspended-banner" class="hidden bg-rose-50 border border-rose-200 text-rose-800 px-5 py-4 rounded-2xl flex items-center gap-3 text-sm">
+                    <i class="fa-solid fa-triangle-exclamation text-rose-500 text-lg"></i>
+                    <div><strong>Account Suspended:</strong> Outgoing transfers and withdrawals are restricted. Please contact support@uniontrust.com.</div>
+                </div>
+
+                <!-- TAB: OVERVIEW -->
+                <div id="tab-content-overview" class="dash-tab-content space-y-6 fade-in">
+                    <!-- Account Card -->
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="md:col-span-2 bg-slate-950 text-white rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
+                            <div class="absolute -right-12 -top-12 w-48 h-48 bg-sky-500/20 rounded-full blur-2xl"></div>
+                            <div class="flex justify-between items-start mb-6 relative z-10">
+                                <div>
+                                    <div class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Available Balance</div>
+                                    <div id="dash-balance" class="text-3xl sm:text-5xl font-extrabold mt-1 tracking-tight">$0.00</div>
+                                </div>
+                                <span id="dash-status-badge" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider"></span>
+                            </div>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-6 border-t border-slate-800 relative z-10 text-sm">
+                                <div>
+                                    <div class="text-[11px] text-slate-400">Account Number</div>
+                                    <div id="dash-acc-num" class="font-mono font-bold text-sky-400 mt-0.5"></div>
+                                </div>
+                                <div>
+                                    <div class="text-[11px] text-slate-400">SWIFT / BIC</div>
+                                    <div class="font-mono font-bold text-white mt-0.5">UTBKGB2LXXX</div>
+                                </div>
+                                <div class="col-span-2 sm:col-span-1">
+                                    <div class="text-[11px] text-slate-400">KYC Status</div>
+                                    <div id="dash-kyc-text" class="font-bold mt-0.5"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-3xl p-6 border border-slate-200 flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-bold text-slate-950 mb-4">Quick Actions</h3>
+                                <div class="space-y-2.5">
+                                    <button onclick="setDashTab('transfer')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 font-semibold text-sm transition">
+                                        <span><i class="fa-solid fa-paper-plane mr-2"></i>Send Money</span>
+                                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                                    </button>
+                                    <button onclick="setDashTab('withdraw')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-800 font-semibold text-sm transition">
+                                        <span><i class="fa-solid fa-wallet mr-2"></i>Withdraw Funds</span>
+                                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                                    </button>
+                                    <button onclick="setDashTab('invest')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-800 font-semibold text-sm transition">
+                                        <span><i class="fa-solid fa-chart-line mr-2"></i>Trade Markets</span>
+                                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Transaction History -->
+                    <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden">
+                        <div class="px-6 py-5 border-b border-slate-100 flex justify-between items-center">
+                            <h3 class="font-bold text-slate-950">Transaction History</h3>
+                            <span class="text-xs text-slate-500 font-medium">Live Ledger</span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-sm">
+                                <thead class="bg-slate-50 text-slate-500 text-xs uppercase font-semibold">
+                                    <tr>
+                                        <th class="px-6 py-3.5">Date</th>
+                                        <th class="px-6 py-3.5">Type / Description</th>
+                                        <th class="px-6 py-3.5">Amount</th>
+                                        <th class="px-6 py-3.5">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dash-tx-body" class="divide-y divide-slate-100">
+                                    <!-- Populated via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB: INTERNATIONAL TRANSFER -->
+                <div id="tab-content-transfer" class="dash-tab-content hidden fade-in">
+                    <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 max-w-2xl">
+                        <h3 class="text-xl font-bold text-slate-950 mb-1">International Wire Transfer</h3>
+                        <p class="text-xs text-slate-500 mb-6">Transfers are reviewed by UnionTrust compliance (Admin Backend) and update your ledger live.</p>
+                        <form id="form-transfer" class="space-y-4">
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Recipient Full Name</label>
+                                    <input type="text" id="tr-recipient" required placeholder="e.g. Global Trade Ltd." class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-sky-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Destination Country</label>
+                                    <input type="text" id="tr-country" required placeholder="e.g. United Kingdom" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-sky-500">
+                                </div>
+                            </div>
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">IBAN / Account Number</label>
+                                    <input type="text" id="tr-iban" required placeholder="GB29 NWBK 6016 1331 9268 19" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm font-mono focus:outline-none focus:border-sky-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Currency</label>
+                                    <select id="tr-currency" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-sky-500 bg-white">
+                                        <option value="USD">USD — US Dollar</option>
+                                        <option value="GBP">GBP — British Pound</option>
+                                        <option value="EUR">EUR — Euro</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Amount</label>
+                                <input type="number" step="0.01" min="1" id="tr-amount" required placeholder="0.00" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm font-bold focus:outline-none focus:border-sky-500">
+                            </div>
+                            <button type="submit" class="w-full bg-slate-950 hover:bg-slate-800 text-white font-bold py-3.5 rounded-xl transition">
+                                Submit International Transfer
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- TAB: WITHDRAWAL -->
+                <div id="tab-content-withdraw" class="dash-tab-content hidden fade-in">
+                    <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 max-w-xl">
+                        <h3 class="text-xl font-bold text-slate-950 mb-1">Withdraw Funds</h3>
+                        <p class="text-xs text-slate-500 mb-6">Withdraw securely to your linked external bank account.</p>
+                        <form id="form-withdraw" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Destination Bank Name</label>
+                                <input type="text" id="wd-bank" required placeholder="e.g. Barclays UK" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-sky-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Account / Routing Number</label>
+                                <input type="text" id="wd-account" required placeholder="XXXX-XXXX-1234" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm font-mono focus:outline-none focus:border-sky-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Withdrawal Amount (USD)</label>
+                                <input type="number" step="0.01" min="1" id="wd-amount" required placeholder="0.00" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm font-bold focus:outline-none focus:border-sky-500">
+                            </div>
+                            <button type="submit" class="w-full bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold py-3.5 rounded-xl transition">
+                                Request Withdrawal
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- TAB: STOCKS & FOREX -->
+                <div id="tab-content-invest" class="dash-tab-content hidden space-y-6 fade-in">
+                    <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8">
+                        <div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-950">Stocks & Forex Investment</h3>
+                                <p class="text-xs text-slate-500">Trade directly using your available UnionTrust cash balance.</p>
+                            </div>
+                            <div class="bg-slate-950 text-white px-4 py-2 rounded-xl text-xs">
+                                Available Cash: <strong id="invest-cash-bal" class="text-sky-400 font-mono text-sm ml-1">$0.00</strong>
+                            </div>
+                        </div>
+                        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" id="market-assets-grid">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden">
+                        <div class="px-6 py-4 border-b border-slate-100 font-bold text-slate-950">Your Investment Portfolio</div>
+                        <div class="p-6" id="user-portfolio-list">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB: PROFILE SETTINGS -->
+                <div id="tab-content-profile" class="dash-tab-content hidden fade-in">
+                    <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 max-w-2xl">
+                        <h3 class="text-xl font-bold text-slate-950 mb-6">Profile Settings & Photo Upload</h3>
+                        <form id="form-profile" class="space-y-6">
+                            <div class="flex items-center gap-6">
+                                <img id="profile-preview-img" src="" alt="Profile" class="w-20 h-20 rounded-2xl object-cover border-2 border-sky-400 bg-slate-100">
+                                <div>
+                                    <label class="cursor-pointer inline-flex items-center gap-2 bg-slate-950 hover:bg-slate-800 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition">
+                                        <i class="fa-solid fa-camera"></i> Upload Photo
+                                        <input type="file" id="profile-photo-input" accept="image/*" class="hidden">
+                                    </label>
+                                    <p class="text-[11px] text-slate-500 mt-1.5">JPG, PNG or GIF. Updates immediately.</p>
+                                </div>
+                            </div>
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Full Name</label>
+                                    <input type="text" id="prof-name" required class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-sky-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Phone Number</label>
+                                    <input type="tel" id="prof-phone" required class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-sky-500">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Email Address (Read-only)</label>
+                                <input type="email" id="prof-email" readonly class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-500 text-sm">
+                            </div>
+                            <button type="submit" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold px-6 py-3 rounded-xl transition">
+                                Save Profile Changes
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 4. ADMIN BACKEND VIEW ("Authorised Access")                           -->
+    <!-- ===================================================================== -->
+    <div id="view-admin" class="hidden min-h-screen bg-slate-100">
+        <!-- Admin Topbar -->
+        <header class="bg-slate-950 text-white px-4 sm:px-8 h-16 flex items-center justify-between sticky top-0 z-40 shadow-md">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-sky-500 text-slate-950 flex items-center justify-center font-bold">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div>
+                    <span class="font-extrabold tracking-tight">Union<span class="text-sky-400">Trust</span> Admin</span>
+                    <span class="hidden sm:inline-block ml-2 text-[10px] bg-sky-500/20 text-sky-400 px-2 py-0.5 rounded-full uppercase font-bold tracking-wider">Authorised Access</span>
+                </div>
+            </div>
+            <button onclick="logout()" class="bg-white/10 hover:bg-rose-500 text-white text-xs font-semibold px-4 py-2 rounded-lg transition flex items-center gap-2">
+                <i class="fa-solid fa-right-from-bracket"></i> Exit Admin
+            </button>
+        </header>
+
+        <main class="max-w-7xl mx-auto p-4 sm:p-8 space-y-8">
+            <!-- Admin Stats -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="admin-stats-grid">
+                <!-- Populated via JS -->
+            </div>
+
+            <!-- User Management Table -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="px-6 py-5 border-b border-slate-100 flex justify-between items-center">
+                    <h2 class="font-bold text-slate-950 text-lg">User Management & Balance Control</h2>
+                    <span class="text-xs text-slate-500">Click Edit to adjust balance/info</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-slate-50 text-slate-500 text-xs uppercase font-semibold">
+                            <tr>
+                                <th class="px-6 py-3.5">User</th>
+                                <th class="px-6 py-3.5">Account #</th>
+                                <th class="px-6 py-3.5">Balance</th>
+                                <th class="px-6 py-3.5">Status</th>
+                                <th class="px-6 py-3.5">KYC</th>
+                                <th class="px-6 py-3.5 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-users-body" class="divide-y divide-slate-100">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Transaction Approval Queue -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="px-6 py-5 border-b border-slate-100">
+                    <h2 class="font-bold text-slate-950 text-lg">Transaction Approval Queue</h2>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-slate-50 text-slate-500 text-xs uppercase font-semibold">
+                            <tr>
+                                <th class="px-6 py-3.5">Date</th>
+                                <th class="px-6 py-3.5">User</th>
+                                <th class="px-6 py-3.5">Details</th>
+                                <th class="px-6 py-3.5">Amount</th>
+                                <th class="px-6 py-3.5">Status</th>
+                                <th class="px-6 py-3.5 text-right">Decision</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-tx-body" class="divide-y divide-slate-100">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- APPLICATION LOGIC & STATE (Persisted in localStorage)                 -->
+    <!-- ===================================================================== -->
+    <script>
+        const STORAGE_KEY = 'uniontrust_bank_state_v1';
+
+        const DEFAULT_STATE = {
+            users: [
+                {
+                    id: 'u1',
+                    name: 'Alex Morgan',
+                    email: 'alex@uniontrust.com',
+                    phone: '+44 7700 900123',
+                    password: 'user123',
+                    accountNumber: '8804192034',
+                    balance: 48500.00,
+                    status: 'Active',
+                    kyc: 'Verified',
+                    photo: 'https://placehold.co/150x150/0ea5e9/ffffff?text=AM',
+                    portfolio: { AAPL: 10, 'EUR/USD': 500 }
+                },
+                {
+                    id: 'u2',
+                    name: 'Elena Rostova',
+                    email: 'elena@example.com',
+                    phone: '+1 234555812',
+                    password: 'user123',
+                    accountNumber: '8804192089',
+                    balance: 12750.50,
+                    status: 'Active',
+                    kyc: 'Pending',
+                    photo: 'https://placehold.co/150x150/0f172a/38bdf8?text=ER',
+                    portfolio: { TSLA: 5 }
+                }
+            ],
+            transactions: [
+                {
+                    id: 'tx1',
+                    userId: 'u1',
+                    userName: 'Alex Morgan',
+                    type: 'International Transfer',
+                    description: 'To: TechCorp GmbH (Germany)',
+                    amount: 2400.00,
+                    date: '2026-12-26',
+                    status: 'Approved'
+                },
+                {
+                    id: 'tx2',
+                    userId: 'u2',
+                    userName: 'Elena Rostova',
+                    type: 'Withdrawal',
+                    description: 'To: Barclays UK (****4412)',
+                    amount: 1500.00,
+                    date: '2026-12-27',
+                    status: 'Pending'
+                }
+            ]
+        };
+
+        const MARKET_ASSETS = [
+            { symbol: 'AAPL', name: 'Apple Inc.', type: 'Stock', price: 234.50, change: '+1.24%' },
+            { symbol: 'TSLA', name: 'Tesla Inc.', type: 'Stock', price: 342.10, change: '+2.85%' },
+            { symbol: 'MSFT', name: 'Microsoft', type: 'Stock', price: 428.90, change: '+0.62%' },
+            { symbol: 'EUR/USD', name: 'Euro / US Dollar', type: 'Forex', price: 1.0845, change: '+0.18%' },
+            { symbol: 'GBP/USD', name: 'Pound / US Dollar', type: 'Forex', price: 1.2680, change: '-0.09%' },
+            { symbol: 'USD/JPY', name: 'US Dollar / Yen', type: 'Forex', price: 154.20, change: '+0.41%' }
+        ];
+
+        let state = loadState();
+        let currentUserId = null;
+        let pendingRegistration = null;
+        let generatedVerifyCode = null;
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(DEFAULT_STATE));
+            } catch (e) {
+                return JSON.parse(JSON.stringify(DEFAULT_STATE));
+            }
+        }
+        function saveState() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        }
+
+        // Toast Helper
+        function showToast(title, message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const colors = {
+                success: 'border-emerald-500 bg-white text-slate-900',
+                error: 'border-rose-500 bg-white text-slate-900',
+                info: 'border-sky-500 bg-white text-slate-900'
+            };
+            const icons = {
+                success: '<i class="fa-solid fa-circle-check text-emerald-500 text-lg"></i>',
+                error: '<i class="fa-solid fa-circle-exclamation text-rose-500 text-lg"></i>',
+                info: '<i class="fa-solid fa-bell text-sky-500 text-lg"></i>'
+            };
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto toast-slide p-4 rounded-2xl shadow-xl border-l-4 ${colors[type]} flex gap-3 items-start`;
+            toast.innerHTML = `${icons[type]}<div class="flex-1 min-w-0"><div class="font-bold text-sm">${title}</div><div class="text-xs text-slate-600 mt-0.5 break-words">${message}</div></div>`;
+            container.appendChild(toast);
+            setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, 5500);
+        }
+
+        // View Routing
+        function switchView(view) {
+            ['home', 'auth', 'dashboard', 'admin'].forEach(v => {
+                document.getElementById(`view-${v}`).classList.add('hidden');
+            });
+            document.getElementById(`view-${view}`).classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function openAuthView(mode) {
+            setAuthMode(mode);
+            switchView('auth');
+        }
+
+        function setAuthMode(mode) {
+            const forms = ['form-login', 'form-register', 'form-verify', 'form-admin-login'];
+            forms.forEach(f => document.getElementById(f).classList.add('hidden'));
+            const tabs = document.getElementById('auth-tabs');
+            const authFooter = document.getElementById('authorised-access-footer');
+            const subtitle = document.getElementById('auth-subtitle');
+
+            if (mode === 'login' || mode === 'register') {
+                tabs.classList.remove('hidden');
+                authFooter.classList.remove('hidden');
+                subtitle.textContent = 'Secure Online Banking Access';
+                document.getElementById(`form-${mode}`).classList.remove('hidden');
+                document.getElementById('tab-login').className = mode === 'login' ? 'py-3.5 text-sky-600 border-b-2 border-sky-500 bg-sky-50/40 transition' : 'py-3.5 text-slate-500 hover:text-slate-800 transition';
+                document.getElementById('tab-register').className = mode === 'register' ? 'py-3.5 text-sky-600 border-b-2 border-sky-500 bg-sky-50/40 transition' : 'py-3.5 text-slate-500 hover:text-slate-800 transition';
+            } else if (mode === 'verify') {
+                tabs.classList.add('hidden');
+                authFooter.classList.add('hidden');
+                subtitle.textContent = 'Email Verification';
+                document.getElementById('form-verify').classList.remove('hidden');
+            } else if (mode === 'admin') {
+                tabs.classList.add('hidden');
+                authFooter.classList.add('hidden');
+                subtitle.textContent = 'Authorised Access Portal';
+                document.getElementById('form-admin-login').classList.remove('hidden');
+            }
+        }
+
+        // Contact Form
+        document.getElementById('contact-form').addEventListener('submit', e => {
+            e.preventDefault();
+            e.target.reset();
+            showToast('Message Sent', 'Thank you for contacting UnionTrust Bank. Our London team will reply shortly.', 'success');
+        });
+
+        // Auth Handlers
+        document.getElementById('form-login').addEventListener('submit', e => {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value.trim().toLowerCase();
+            const pass = document.getElementById('login-password').value;
+            const user = state.users.find(u => u.email.toLowerCase() === email && u.password === pass);
+            if (!user) return showToast('Login Failed', 'Invalid email or password.', 'error');
+            currentUserId = user.id;
+            renderUserDashboard();
+            switchView('dashboard');
+            showToast('Welcome Back', `Signed in as ${user.name}`, 'success');
+        });
+
+        document.getElementById('form-register').addEventListener('submit', e => {
+            e.preventDefault();
+            const name = document.getElementById('reg-name').value.trim();
+            const email = document.getElementById('reg-email').value.trim().toLowerCase();
+            const phone = document.getElementById('reg-phone').value.trim();
+            const password = document.getElementById('reg-password').value;
+
+            if (state.users.some(u => u.email.toLowerCase() === email)) {
+                return showToast('Email Taken', 'An account with this email already exists.', 'error');
+            }
+
+            generatedVerifyCode = String(Math.floor(100000 + Math.random() * 900000));
+            pendingRegistration = { name, email, phone, password };
+            document.getElementById('verify-email-display').textContent = email;
+            document.getElementById('verify-code-input').value = '';
+            setAuthMode('verify');
+            showToast('Email Sent (Simulated)', `Your UnionTrust verification code is: <strong>${generatedVerifyCode}</strong>`, 'info');
+        });
+
+        document.getElementById('form-verify').addEventListener('submit', e => {
+            e.preventDefault();
+            const inputCode = document.getElementById('verify-code-input').value.trim();
+            if (inputCode !== generatedVerifyCode) {
+                return showToast('Invalid Code', `Please enter the 6-digit code sent to your email (${generatedVerifyCode}).`, 'error');
+            }
+            const initials = pendingRegistration.name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0,2);
+            const newUser = {
+                id: 'u' + Date.now(),
+                name: pendingRegistration.name,
+                email: pendingRegistration.email,
+                phone: pendingRegistration.phone,
+                password: pendingRegistration.password,
+                accountNumber: String(8804000000 + Math.floor(Math.random() * 999999)),
+                balance: 5000.00, // Welcome demo balance
+                status: 'Active',
+                kyc: 'Pending',
+                photo: `https://placehold.co/150x150/0ea5e9/ffffff?text=${initials}`,
+                portfolio: {}
+            };
+            state.users.push(newUser);
+            saveState();
+            currentUserId = newUser.id;
+            renderUserDashboard();
+            switchView('dashboard');
+            showToast('Account Verified!', 'Welcome to UnionTrust Bank. $5,000.00 starter balance credited.', 'success');
+        });
+
+        document.getElementById('form-admin-login').addEventListener('submit', e => {
+            e.preventDefault();
+            const email = document.getElementById('admin-email').value.trim();
+            const pass = document.getElementById('admin-password').value;
+            if (email === 'admin@uniontrust.com' && pass === 'admin123') {
+                renderAdminPanel();
+                switchView('admin');
+                showToast('Authorised Access Granted', 'Welcome to the UnionTrust Admin Backend.', 'success');
+            } else {
+                showToast('Access Denied', 'Invalid administrative credentials.', 'error');
+            }
+        });
+
+        function logout() {
+            currentUserId = null;
+            switchView('home');
+        }
+
+        // User Dashboard Functions
+        function getCurrentUser() {
+            return state.users.find(u => u.id === currentUserId);
+        }
+
+        function toggleMobileDashMenu() {
+            document.getElementById('mobile-dash-nav').classList.toggle('hidden');
+        }
+
+        function setDashTab(tab) {
+            document.querySelectorAll('.dash-tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab-content-${tab}`).classList.remove('hidden');
+
+            document.querySelectorAll('.dash-nav-btn').forEach(btn => {
+                if (btn.dataset.tab === tab) {
+                    btn.className = 'dash-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-sky-500 text-slate-950 font-bold';
+                } else {
+                    btn.className = 'dash-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-900 hover:text-white transition';
+                }
+            });
+
+            const titles = { overview: 'Account Overview', transfer: 'International Transfer', withdraw: 'Withdrawal', invest: 'Stocks & Forex', profile: 'Profile Settings' };
+            document.getElementById('dash-page-title').textContent = titles[tab];
+            renderUserDashboard();
+        }
+
+        function renderUserDashboard() {
+            const user = getCurrentUser();
+            if (!user) return;
+
+            document.getElementById('dash-header-name').textContent = user.name;
+            document.getElementById('dash-header-acc').textContent = 'ACC: ' + user.accountNumber;
+            document.getElementById('dash-header-avatar').src = user.photo;
+            document.getElementById('dash-balance').textContent = '$' + user.balance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            document.getElementById('dash-acc-num').textContent = user.accountNumber;
+            document.getElementById('invest-cash-bal').textContent = '$' + user.balance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+            const isSuspended = user.status === 'Suspended';
+            document.getElementById('dash-suspended-banner').classList.toggle('hidden', !isSuspended);
+            const statusBadge = document.getElementById('dash-status-badge');
+            statusBadge.textContent = user.status;
+            statusBadge.className = `px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${isSuspended ? 'bg-rose-500/20 text-rose-400' : 'bg-emerald-500/20 text-emerald-400'}`;
+
+            const kycText = document.getElementById('dash-kyc-text');
+            kycText.textContent = user.kyc;
+            kycText.className = `font-bold mt-0.5 ${user.kyc === 'Verified' ? 'text-emerald-400' : 'text-amber-400'}`;
+
+            const headerKyc = document.getElementById('dash-header-kyc');
+            headerKyc.innerHTML = `<i class="fa-solid ${user.kyc === 'Verified' ? 'fa-circle-check' : 'fa-clock'}"></i> KYC: ${user.kyc}`;
+            headerKyc.className = `hidden sm:inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full ${user.kyc === 'Verified' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}`;
+
+            // Transactions
+            const userTxs = state.transactions.filter(t => t.userId === user.id).slice().reverse();
+            const txBody = document.getElementById('dash-tx-body');
+            if (userTxs.length === 0) {
+                txBody.innerHTML = '<tr><td colspan="4" class="px-6 py-8 text-center text-slate-400">No transactions yet.</td></tr>';
+            } else {
+                txBody.innerHTML = userTxs.map(tx => {
+                    const badge = tx.status === 'Approved' ? 'bg-emerald-100 text-emerald-700' : (tx.status === 'Declined' ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-700');
+                    return `<tr class="hover:bg-slate-50">
+                        <td class="px-6 py-4 text-slate-500 text-xs">${tx.date}</td>
+                        <td class="px-6 py-4"><div class="font-semibold text-slate-900">${tx.type}</div><div class="text-xs text-slate-500">${tx.description}</div></td>
+                        <td class="px-6 py-4 font-mono font-bold text-slate-900">$${Number(tx.amount).toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
+                        <td class="px-6 py-4"><span class="px-2.5 py-1 rounded-full text-xs font-bold ${badge}">${tx.status}</span></td>
+                    </tr>`;
+                }).join('');
+            }
+
+            // Profile
+            document.getElementById('prof-name').value = user.name;
+            document.getElementById('prof-phone').value = user.phone;
+            document.getElementById('prof-email').value = user.email;
+            document.getElementById('profile-preview-img').src = user.photo;
+
+            // Market Assets
+            const grid = document.getElementById('market-assets-grid');
+            grid.innerHTML = MARKET_ASSETS.map(a => `
+                <div class="border border-slate-200 rounded-2xl p-4 hover:border-sky-400 transition flex flex-col justify-between">
+                    <div class="flex justify-between items-start mb-3">
+                        <div>
+                            <div class="font-extrabold text-slate-950">${a.symbol}</div>
+                            <div class="text-xs text-slate-500">${a.name}</div>
+                        </div>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-600 uppercase">${a.type}</span>
+                    </div>
+                    <div class="flex justify-between items-baseline mb-4">
+                        <div class="text-lg font-mono font-bold text-slate-900">$${a.price.toFixed(a.type === 'Forex' ? 4 : 2)}</div>
+                        <div class="text-xs font-bold ${a.change.startsWith('+') ? 'text-emerald-600' : 'text-rose-600'}">${a.change}</div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="tradeAsset('${a.symbol}', 'buy')" class="bg-slate-950 hover:bg-slate-800 text-white text-xs font-bold py-2 rounded-lg transition">Buy 1</button>
+                        <button onclick="tradeAsset('${a.symbol}', 'sell')" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold py-2 rounded-lg transition">Sell 1</button>
+                    </div>
+                </div>
+            `).join('');
+
+            // Portfolio
+            const portDiv = document.getElementById('user-portfolio-list');
+            const entries = Object.entries(user.portfolio || {}).filter(([, qty]) => qty > 0);
+            if (entries.length === 0) {
+                portDiv.innerHTML = '<div class="text-sm text-slate-500">You do not hold any stocks or forex positions yet.</div>';
+            } else {
+                portDiv.innerHTML = `<div class="grid sm:grid-cols-3 gap-4">` + entries.map(([sym, qty]) => {
+                    const asset = MARKET_ASSETS.find(m => m.symbol === sym);
+                    const val = asset ? asset.price * qty : 0;
+                    return `<div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex justify-between items-center">
+                        <div><div class="font-bold text-slate-950">${sym}</div><div class="text-xs text-slate-500">${qty} unit(s)</div></div>
+                        <div class="font-mono font-bold text-sky-600">$${val.toFixed(2)}</div>
+                    </div>`;
+                }).join('') + `</div>`;
+            }
+        }
+
+        // Trade Stocks / Forex
+        function tradeAsset(symbol, action) {
+            const user = getCurrentUser();
+            if (!user) return;
+            if (user.status === 'Suspended') return showToast('Account Suspended', 'Trading is disabled on suspended accounts.', 'error');
+            const asset = MARKET_ASSETS.find(a => a.symbol === symbol);
+            if (!user.portfolio) user.portfolio = {};
+
+            if (action === 'buy') {
+                if (user.balance < asset.price) return showToast('Insufficient Balance', 'You do not have enough cash to buy this asset.', 'error');
+                user.balance -= asset.price;
+                user.portfolio[symbol] = (user.portfolio[symbol] || 0) + 1;
+                state.transactions.push({
+                    id: 'tx' + Date.now(), userId: user.id, userName: user.name,
+                    type: 'Investment Buy', description: `Bought 1 ${symbol}`,
+                    amount: asset.price, date: new Date().toISOString().split('T')[0], status: 'Approved'
+                });
+                showToast('Order Filled', `Bought 1 unit of ${symbol} for $${asset.price.toFixed(2)}.`, 'success');
+            } else {
+                if ((user.portfolio[symbol] || 0) < 1) return showToast('No Position', `You do not own any ${symbol} to sell.`, 'error');
+                user.portfolio[symbol] -= 1;
+                user.balance += asset.price;
+                state.transactions.push({
+                    id: 'tx' + Date.now(), userId: user.id, userName: user.name,
+                    type: 'Investment Sell', description: `Sold 1 ${symbol}`,
+                    amount: asset.price, date: new Date().toISOString().split('T')[0], status: 'Approved'
+                });
+                showToast('Order Filled', `Sold 1 unit of ${symbol} for $${asset.price.toFixed(2)}.`, 'success');
+            }
+            saveState();
+            renderUserDashboard();
+        }
+
+        // International Transfer
+        document.getElementById('form-transfer').addEventListener('submit', e => {
+            e.preventDefault();
+            const user = getCurrentUser();
+            if (user.status === 'Suspended') return showToast('Account Suspended', 'Transfers are blocked on suspended accounts.', 'error');
+            const amount = parseFloat(document.getElementById('tr-amount').value);
+            if (amount > user.balance) return showToast('Insufficient Funds', 'Amount exceeds your available balance.', 'error');
+
+            state.transactions.push({
+                id: 'tx' + Date.now(),
+                userId: user.id,
+                userName: user.name,
+                type: 'International Transfer',
+                description: `To: ${document.getElementById('tr-recipient').value} (${document.getElementById('tr-country').value})`,
+                amount,
+                date: new Date().toISOString().split('T')[0],
+                status: 'Pending'
+            });
+            saveState();
+            e.target.reset();
+            showToast('Transfer Submitted', 'Your transfer is Pending admin approval.', 'info');
+            setDashTab('overview');
+        });
+
+        // Withdrawal
+        document.getElementById('form-withdraw').addEventListener('submit', e => {
+            e.preventDefault();
+            const user = getCurrentUser();
+            if (user.status === 'Suspended') return showToast('Account Suspended', 'Withdrawals are blocked on suspended accounts.', 'error');
+            const amount = parseFloat(document.getElementById('wd-amount').value);
+            if (amount > user.balance) return showToast('Insufficient Funds', 'Amount exceeds your available balance.', 'error');
+
+            state.transactions.push({
+                id: 'tx' + Date.now(),
+                userId: user.id,
+                userName: user.name,
+                type: 'Withdrawal',
+                description: `To: ${document.getElementById('wd-bank').value}`,
+                amount,
+                date: new Date().toISOString().split('T')[0],
+                status: 'Pending'
+            });
+            saveState();
+            e.target.reset();
+            showToast('Withdrawal Requested', 'Pending approval in the Admin Backend.', 'info');
+            setDashTab('overview');
+        });
+
+        // Profile Photo Upload (FileReader)
+        document.getElementById('profile-photo-input').addEventListener('change', e => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                const user = getCurrentUser();
+                user.photo = ev.target.result;
+                saveState();
+                renderUserDashboard();
+                showToast('Photo Updated', 'Your new profile photo has been saved.', 'success');
+            };
+            reader.readAsDataURL(file);
+        });
+
+        document.getElementById('form-profile').addEventListener('submit', e => {
+            e.preventDefault();
+            const user = getCurrentUser();
+            user.name = document.getElementById('prof-name').value.trim();
+            user.phone = document.getElementById('prof-phone').value.trim();
+            saveState();
+            renderUserDashboard();
+            showToast('Profile Saved', 'Your personal information was updated.', 'success');
+        });
+
+        // =====================================================================
+        // ADMIN BACKEND FUNCTIONS
+        // =====================================================================
+        function renderAdminPanel() {
+            const totalUsers = state.users.length;
+            const pendingTx = state.transactions.filter(t => t.status === 'Pending').length;
+            const pendingKyc = state.users.filter(u => u.kyc === 'Pending').length;
+            const totalDeposits = state.users.reduce((sum, u) => sum + Number(u.balance), 0);
+
+            document.getElementById('admin-stats-grid').innerHTML = `
+                <div class="bg-white p-5 rounded-2xl border border-slate-200">
+                    <div class="text-xs text-slate-500 font-semibold uppercase">Total Users</div>
+                    <div class="text-2xl font-extrabold text-slate-950 mt-1">${totalUsers}</div>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200">
+                    <div class="text-xs text-slate-500 font-semibold uppercase">Pending Transactions</div>
+                    <div class="text-2xl font-extrabold text-amber-600 mt-1">${pendingTx}</div>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200">
+                    <div class="text-xs text-slate-500 font-semibold uppercase">Pending KYC</div>
+                    <div class="text-2xl font-extrabold text-sky-600 mt-1">${pendingKyc}</div>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200">
+                    <div class="text-xs text-slate-500 font-semibold uppercase">Total Deposits</div>
+                    <div class="text-2xl font-extrabold text-emerald-600 mt-1">$${totalDeposits.toLocaleString('en-US', { minimumFractionDigits: 2 })}</div>
+                </div>
+            `;
+
+            // Users Table
+            document.getElementById('admin-users-body').innerHTML = state.users.map(u => `
+                <tr class="hover:bg-slate-50">
+                    <td class="px-6 py-4 flex items-center gap-3">
+                        <img src="${u.photo}" class="w-8 h-8 rounded-full object-cover border border-slate-200">
+                        <div>
+                            <div class="font-bold text-slate-950">${u.name}</div>
+                            <div class="text-xs text-slate-500">${u.email}</div>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 font-mono text-xs">${u.accountNumber}</td>
+                    <td class="px-6 py-4 font-mono font-bold">$${Number(u.balance).toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
+                    <td class="px-6 py-4">
+                        <span class="px-2.5 py-1 rounded-full text-xs font-bold ${u.status === 'Active' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${u.status}</span>
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="px-2.5 py-1 rounded-full text-xs font-bold ${u.kyc === 'Verified' ? 'bg-sky-100 text-sky-700' : 'bg-amber-100 text-amber-700'}">${u.kyc}</span>
+                    </td>
+                    <td class="px-6 py-4 text-right space-x-1 whitespace-nowrap">
+                        <button onclick="openEditUserModal('${u.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-950 text-white text-xs font-semibold hover:bg-slate-800">Edit</button>
+                        <button onclick="toggleUserStatus('${u.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold ${u.status === 'Active' ? 'bg-rose-100 text-rose-700 hover:bg-rose-200' : 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200'}">${u.status === 'Active' ? 'Suspend' : 'Activate'}</button>
+                        ${u.kyc !== 'Verified' ? `<button onclick="approveUserKyc('${u.id}')" class="px-2.5 py-1.5 rounded-lg bg-sky-500 text-slate-950 text-xs font-bold hover:bg-sky-400">Approve KYC</button>` : ''}
+                    </td>
+                </tr>
+            `).join('');
+
+            // Transactions Table
+            const txs = state.transactions.slice().reverse();
+            document.getElementById('admin-tx-body').innerHTML = txs.map(tx => {
+                const badge = tx.status === 'Approved' ? 'bg-emerald-100 text-emerald-700' : (tx.status === 'Declined' ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-700');
+                return `<tr class="hover:bg-slate-50">
+                    <td class="px-6 py-4 text-xs text-slate-500">${tx.date}</td>
+                    <td class="px-6 py-4 font-semibold">${tx.userName}</td>
+                    <td class="px-6 py-4"><div class="font-medium">${tx.type}</div><div class="text-xs text-slate-500">${tx.description}</div></td>
+                    <td class="px-6 py-4 font-mono font-bold">$${Number(tx.amount).toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
+                    <td class="px-6 py-4"><span class="px-2.5 py-1 rounded-full text-xs font-bold ${badge}">${tx.status}</span></td>
+                    <td class="px-6 py-4 text-right space-x-1 whitespace-nowrap">
+                        ${tx.status === 'Pending' ? `
+                            <button onclick="decideTransaction('${tx.id}', 'Approved')" class="px-3 py-1.5 rounded-lg bg-emerald-500 text-white text-xs font-bold hover:bg-emerald-600">Approve</button>
+                            <button onclick="decideTransaction('${tx.id}', 'Declined')" class="px-3 py-1.5 rounded-lg bg-rose-500 text-white text-xs font-bold hover:bg-rose-600">Decline</button>
+                        ` : '<span class="text-xs text-slate-400">Processed</span>'}
+                    </td>
+                </tr>`;
+            }).join('');
+        }
+
+        function toggleUserStatus(userId) {
+            const u = state.users.find(x => x.id === userId);
+            u.status = u.status === 'Active' ? 'Suspended' : 'Active';
+            saveState();
+            renderAdminPanel();
+            showToast('Status Updated', `${u.name} is now ${u.status}.`, 'info');
+        }
+
+        function approveUserKyc(userId) {
+            const u = state.users.find(x => x.id === userId);
+            u.kyc = 'Verified';
+            saveState();
+            renderAdminPanel();
+            showToast('KYC Verified', `${u.name}'s KYC status is now Verified.`, 'success');
+        }
+
+        function decideTransaction(txId, decision) {
+            const tx = state.transactions.find(t => t.id === txId);
+            if (!tx || tx.status !== 'Pending') return;
+            tx.status = decision;
+            if (decision === 'Approved') {
+                const u = state.users.find(x => x.id === tx.userId);
+                if (u) u.balance = Math.max(0, u.balance - tx.amount);
+            }
+            saveState();
+            renderAdminPanel();
+            showToast(`Transaction ${decision}`, `${tx.type} of $${tx.amount.toFixed(2)} was ${decision}.`, decision === 'Approved' ? 'success' : 'error');
+        }
+
+        // Edit User Modal
+        function openEditUserModal(userId) {
+            const u = state.users.find(x => x.id === userId);
+            const overlay = document.getElementById('custom-modal-overlay');
+            const content = document.getElementById('custom-modal-content');
+            content.innerHTML = `
+                <h3 class="text-lg font-bold text-slate-950 mb-4">Edit User: ${u.name}</h3>
+                <form id="modal-edit-user-form" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Full Name</label>
+                        <input type="text" id="edit-u-name" value="${u.name}" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Account Balance (USD)</label>
+                        <input type="number" step="0.01" id="edit-u-balance" value="${u.balance}" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-mono font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Phone Number</label>
+                        <input type="text" id="edit-u-phone" value="${u.phone}" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm">
+                    </div>
+                    <div class="flex gap-3 pt-2">
+                        <button type="submit" class="flex-1 bg-slate-950 text-white font-bold py-2.5 rounded-xl text-sm">Save Changes</button>
+                        <button type="button" onclick="closeCustomModal()" class="flex-1 bg-slate-100 text-slate-700 font-semibold py-2.5 rounded-xl text-sm">Cancel</button>
+                    </div>
+                </form>
+            `;
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+            document.getElementById('modal-edit-user-form').addEventListener('submit', e => {
+                e.preventDefault();
+                u.name = document.getElementById('edit-u-name').value.trim();
+                u.balance = parseFloat(document.getElementById('edit-u-balance').value);
+                u.phone = document.getElementById('edit-u-phone').value.trim();
+                saveState();
+                closeCustomModal();
+                renderAdminPanel();
+                showToast('User Updated', `Account balance and info saved for ${u.name}.`, 'success');
+            });
+        }
+
+        function closeCustomModal() {
+            const overlay = document.getElementById('custom-modal-overlay');
+            overlay.classList.add('hidden');
+            overlay.classList.remove('flex');
+        }
+
+        // =====================================================================
+        // LIVE FOREX CHART (Chart.js)
+        // =====================================================================
+        const FOREX_DATA = {
+            'EUR/USD': { rate: 1.0845, change: '+0.18%', series: [1.0812, 1.0820, 1.0818, 1.0831, 1.0829, 1.0838, 1.0841, 1.0845] },
+            'GBP/USD': { rate: 1.2680, change: '-0.09%', series: [1.2695, 1.2691, 1.2688, 1.2692, 1.2685, 1.2682, 1.2679, 1.2680] },
+            'USD/JPY': { rate: 154.20, change: '+0.41%', series: [153.60, 153.75, 153.80, 153.95, 154.05, 154.12, 154.18, 154.20] },
+            'GBP/EUR': { rate: 1.1692, change: '+0.12%', series: [1.1678, 1.1680, 1.1685, 1.1682, 1.1689, 1.1690, 1.1691, 1.1692] }
+        };
+        let activeForexPair = 'EUR/USD';
+        let forexChart = null;
+
+        function initForexChart() {
+            const ctx = document.getElementById('liveForexChart').getContext('2d');
+            const gradient = ctx.createLinearGradient(0, 0, 0, 300);
+            gradient.addColorStop(0, 'rgba(56, 189, 248, 0.35)');
+            gradient.addColorStop(1, 'rgba(56, 189, 248, 0.0)');
+
+            forexChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['-7m', '-6m', '-5m', '-4m', '-3m', '-2m', '-1m', 'Now'],
+                    datasets: [{
+                        label: activeForexPair,
+                        data: [...FOREX_DATA[activeForexPair].series],
+                        borderColor: '#38bdf8',
+                        backgroundColor: gradient,
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 3,
+                        pointBackgroundColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { grid: { color: 'rgba(148,163,184,0.1)' }, ticks: { color: '#94a3b8' } },
+                        y: { grid: { color: 'rgba(148,163,184,0.1)' }, ticks: { color: '#94a3b8' } }
+                    }
+                }
+            });
+            renderTickerCards();
+            // Simulate live ticks every 2.5s
+            setInterval(() => {
+                Object.keys(FOREX_DATA).forEach(pair => {
+                    const step = pair === 'USD/JPY' ? (Math.random() - 0.48) * 0.12 : (Math.random() - 0.48) * 0.0008;
+                    const newRate = Number((FOREX_DATA[pair].rate + step).toFixed(pair === 'USD/JPY' ? 2 : 4));
+                    FOREX_DATA[pair].rate = newRate;
+                    FOREX_DATA[pair].series.shift();
+                    FOREX_DATA[pair].series.push(newRate);
+                });
+                updateForexUI();
+            }, 2500);
+        }
+
+        function selectForexPair(pair) {
+            activeForexPair = pair;
+            document.querySelectorAll('.fx-btn').forEach(btn => {
+                btn.className = btn.dataset.pair === pair
+                    ? 'fx-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-950 text-white transition'
+                    : 'fx-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+            });
+            updateForexUI();
+        }
+
+        function updateForexUI() {
+            const info = FOREX_DATA[activeForexPair];
+            document.getElementById('fx-display-pair').textContent = activeForexPair;
+            document.getElementById('fx-display-rate').textContent = info.rate.toFixed(activeForexPair === 'USD/JPY' ? 2 : 4);
+            document.getElementById('fx-display-change').textContent = info.change;
+            forexChart.data.datasets[0].data = [...info.series];
+            forexChart.update('none');
+            renderTickerCards();
+        }
+
+        function renderTickerCards() {
+            document.getElementById('forex-ticker-cards').innerHTML = Object.entries(FOREX_DATA).map(([pair, info]) => `
+                <div onclick="selectForexPair('${pair}')" class="cursor-pointer bg-white border ${pair === activeForexPair ? 'border-sky-500 ring-1 ring-sky-500' : 'border-slate-200'} rounded-2xl p-4 hover:shadow-md transition">
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-slate-950 text-sm">${pair}</span>
+                        <span class="text-xs font-bold ${info.change.startsWith('+') ? 'text-emerald-600' : 'text-rose-600'}">${info.change}</span>
+                    </div>
+                    <div class="font-mono font-bold text-lg text-slate-900 mt-1">${info.rate.toFixed(pair === 'USD/JPY' ? 2 : 4)}</div>
+                </div>
+            `).join('');
+        }
+
+        window.onload = function() {
+            initForexChart();
+        };
+    </script>
+</body>
+</html>
+```
